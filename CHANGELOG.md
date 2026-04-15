@@ -1,23 +1,23 @@
-# Changelog
+﻿# Changelog
 
 All notable changes to this project will be documented in this file.
 
 ## [3.3.5] - 2026-04-15
 
 ### Added
-- `shared/benchmark_report.schema.json` — JSON Schema (draft-2020-12) defining required fields for ARS benchmark reports. Catches the "n=2 author-conducted baseline" failure mode from Anthropic's automated-w2s-researcher paper.
-- `shared/benchmark_report_pattern.md` — narrative hub doc explaining the schema.
+- `` — JSON Schema (draft-2020-12) defining required fields for ARS benchmark reports. Catches the "n=2 author-conducted baseline" failure mode from Anthropic's automated-w2s-researcher paper.
+- `` — narrative hub doc explaining the schema.
 - `scripts/check_benchmark_report.py` + tests — validator with self-scored and small-sample warnings.
 - `examples/benchmark_report_template.json` — fillable template.
-- `repro_lock` optional sub-block added to Material Passport (Schema 9 in `shared/handoff_schemas.md`). Configuration lockfile; NOT a deterministic replay guarantee.
-- `shared/artifact_reproducibility_pattern.md` — hub doc with mandatory "not a replay guarantee" disclaimer section and required `stochasticity_declaration` field.
+- `repro_lock` optional sub-block added to Material Passport (Schema 9 in ``). Configuration lockfile; NOT a deterministic replay guarantee.
+- `` — hub doc with mandatory "not a replay guarantee" disclaimer section and required `stochasticity_declaration` field.
 - `scripts/check_repro_lock.py` + tests — passport validator.
 - `examples/passport_with_repro_lock.yaml` — example.
 - `requirements-dev.txt` — formal Python dev dep manifest (pyyaml + jsonschema).
 
 ### Changed
 - `.github/workflows/spec-consistency.yml` installs via `pip install -r requirements-dev.txt` instead of ad-hoc `pip install`.
-- `academic-pipeline/references/reproducibility_audit.md` cross-links to new artifact-reproducibility pattern.
+- `` cross-links to new artifact-reproducibility pattern.
 
 ## [3.3.4] - 2026-04-15
 
@@ -37,7 +37,7 @@ All notable changes to this project will be documented in this file.
 - `scripts/check_spec_consistency.py` now validates README relative Markdown links so future dead links fail CI.
 
 ### Changed
-- DOCX generation contract aligned across README, `academic-paper/SKILL.md`, `academic-paper/agents/formatter_agent.md`, `academic-pipeline/SKILL.md`, and `academic-pipeline/agents/pipeline_orchestrator_agent.md`: direct `.docx` output is Pandoc-dependent, with Markdown + conversion instructions as the fallback.
+- DOCX generation contract aligned across README, ``, ``, ``, and ``: direct `.docx` output is Pandoc-dependent, with Markdown + conversion instructions as the fallback.
 - Added regression tests covering missing closing fences and non-mapping YAML frontmatter in both lint test suites.
 - Suite version bumped to `3.3.3` across release-facing docs; `academic-paper` patch-bumped to `3.0.2` and `academic-pipeline` patch-bumped to `3.2.2`.
 
@@ -50,11 +50,11 @@ All notable changes to this project will be documented in this file.
   - `academic-paper-reviewer` = `verified_only`
   - `academic-pipeline` = `verified_only`
 - `scripts/check_data_access_level.py` lint script with unit tests; wired into `.github/workflows/spec-consistency.yml`.
-- Pointer section in `shared/handoff_schemas.md` documenting the vocabulary for future skill authors.
+- Pointer section in `` documenting the vocabulary for future skill authors.
 - `metadata.task_type` field on every top-level SKILL.md. Two-value vocabulary (`open-ended` | `outcome-gradable`) declaring whether the task has a scalar ground-truth metric. All current ARS skills are `open-ended` — the field is a truth-in-advertising signal that ARS targets domain-judgment work, not benchmark tasks.
 - `scripts/check_task_type.py` lint script with 4 unit tests; wired into the same CI workflow.
-- Pointer section in `shared/handoff_schemas.md` for the `task_type` vocabulary.
-- `shared/ground_truth_isolation_pattern.md` — narrative pattern doc explaining the three-layer model behind `data_access_level` and `task_type`. Cross-references existing protocols (S2 verification, anti-leakage, integrity gates, calibration mode). Linked from `handoff_schemas.md` and `CONTRIBUTING.md`.
+- Pointer section in `` for the `task_type` vocabulary.
+- `` — narrative pattern doc explaining the three-layer model behind `data_access_level` and `task_type`. Cross-references existing protocols (S2 verification, anti-leakage, integrity gates, calibration mode). Linked from `handoff_schemas.md` and `CONTRIBUTING.md`.
 
 ### Changed
 - Per-skill `metadata.version` patch-bumped on all 4 SKILL.md files; `last_updated` refreshed to 2026-04-15.
@@ -67,7 +67,7 @@ All notable changes to this project will be documented in this file.
 - Cross-model wording now matches the implemented scope: integrity sample verification and independent DA critique are shipped; sixth-reviewer peer review remains planned
 - `academic-pipeline` checkpoint docs now state that SLIM checkpoints still wait for explicit user confirmation
 - `academic-pipeline` integrity gate docs now consistently state that Stage 2.5 and Stage 4.5 cannot be skipped
-- `academic-paper/SKILL.md` mode-count heading and `academic-paper-reviewer/SKILL.md` Version Info block
+- `` mode-count heading and `` Version Info block
 
 ### Added
 - `scripts/check_spec_consistency.py` to catch mode-count, version-block, and forbidden-claim drift
@@ -79,16 +79,16 @@ All notable changes to this project will be documented in this file.
 Integrates techniques from Song et al. (2026, *arXiv:2604.05018*) "PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing."
 
 - **Semantic Scholar API Verification** (deep-research, academic-pipeline): Tier 0 programmatic reference verification via S2 API. Title search with Levenshtein >= 0.70 matching. DOI mismatch detection for Compound Deception Pattern #5. Bibliography deduplication via S2 IDs. Graceful degradation if API unavailable.
-  - New file: `deep-research/references/semantic_scholar_api_protocol.md`
+  - New file: ``
   - Modified: `source_verification_agent`, `bibliography_agent`, `integrity_verification_agent`
 - **Anti-Leakage Protocol** (academic-paper, deep-research): Knowledge Isolation Directive prioritizes session materials over LLM parametric memory for factual content. Flags `[MATERIAL GAP]` for missing content instead of silently filling from memory. Reduces Mode 5/6 failure risk.
-  - New file: `academic-paper/references/anti_leakage_protocol.md`
+  - New file: ``
   - Modified: `draft_writer_agent`, `report_compiler_agent`
 - **VLM Figure Verification** (academic-paper): Optional closed-loop verification of rendered figures using vision-capable LLM. 10-point checklist covering data accuracy, APA 7.0 compliance, and visual quality. Max 2 refinement iterations.
-  - New file: `academic-paper/references/vlm_figure_verification.md`
+  - New file: ``
   - Modified: `visualization_agent`
 - **Score Trajectory Protocol** (academic-pipeline): Per-dimension rubric score delta tracking across revision rounds. Detects regressions (delta < -3) and triggers mandatory checkpoint. Extends v3.2 early-stopping with dimension-level granularity.
-  - New file: `academic-pipeline/references/score_trajectory_protocol.md`
+  - New file: ``
   - Modified: `integrity_review_protocol.md`, `handoff_schemas.md` (Schema 5)
 - **Stage 2 Parallelization Directive** (academic-pipeline): Visualization and argument building can run in parallel after outline completion.
 - **Handoff Schema Updates** (shared): `semantic_scholar_id` field added to Bibliography source object. `score_trajectory` structure added to Integrity Report schema.
@@ -101,13 +101,13 @@ Integrates techniques from Song et al. (2026, *arXiv:2604.05018*) "PaperOrchestr
 Integrates insights from Lu et al. (2026, *Nature* 651:914-919) — the first end-to-end autonomous AI research system to pass blind peer review.
 
 - **AI Research Failure Mode Checklist** (academic-pipeline): 7-mode taxonomy extending the existing 5-type citation hallucination taxonomy. Covers implementation-bug blindness, hallucinated experimental results, shortcut reliance, bug-as-insight, methodology fabrication, and pipeline-level frame-lock. Runs at Stage 2.5 and 4.5 with mandatory blocking behaviour. Reported at Stage 6 in the Failure Mode Audit Log subsection of the AI Self-Reflection Report.
-  - New file: `academic-pipeline/references/ai_research_failure_modes.md`
+  - New file: ``
 - **Reviewer Calibration Mode** (academic-paper-reviewer v1.8): opt-in mode that measures FNR / FPR / balanced accuracy / AUC against a user-supplied gold-standard set of 5-20 papers. Uses 5x ensembling with fresh context per run. Cross-model verification default-on. Session-scoped confidence disclosure.
-  - New file: `academic-paper-reviewer/references/calibration_mode_protocol.md`
+  - New file: ``
 - **Disclosure Mode** (academic-paper v2.9): venue-specific AI-usage disclosure statement generator. v1 database covers ICLR, NeurIPS, Nature, Science, ACL, EMNLP. Unknown venues halt and prompt user to paste policy.
-  - New files: `academic-paper/references/disclosure_mode_protocol.md`, `academic-paper/references/venue_disclosure_policies.md`
+  - New files: ``, ``
 - **Fidelity-Originality Mode Spectrum** (all skills): classifies all modes on a fidelity–originality axis per Lu 2026 Fig 1c. Quick Mode Selection Guides updated with Spectrum column.
-  - New file: `shared/mode_spectrum.md`
+  - New file: ``
 - **Early-Stopping Criterion** (academic-pipeline v3.1): convergence check (delta < 3 points + no P0) suggests stopping revision loop. Budget transparency estimate at pipeline start.
 - **README Positioning Update**: "Why human-in-the-loop, not full automation?" section citing Lu 2026 as external evidence for ARS's design thesis. Both EN and zh-TW updated.
 
@@ -121,7 +121,7 @@ Integrates insights from Lu et al. (2026, *Nature* 651:914-919) — the first en
 
 ### Added
 - **Information Systems — Senior Scholars' Basket of 11** (extending the *Basket of 8* added in v2.9): *Decision Support Systems*, *Information & Management*, *Information and Organization* — completing the AIS College of Senior Scholars' official list of premier IS journals
-- Section heading updated from "Information Systems (Basket of 8)" to "Information Systems (Senior Scholars' Basket of 11)" in `academic-paper-reviewer/references/top_journals_by_field.md`
+- Section heading updated from "Information Systems (Basket of 8)" to "Information Systems (Senior Scholars' Basket of 11)" in ``
 - Original IS Basket of 8 proposed and drafted by [@mchesbro1](https://github.com/mchesbro1) — [Issue #5](https://github.com/Imbad0202/academic-research-skills/issues/5). Extended to Basket of 11 by [@cloudenochcsis](https://github.com/cloudenochcsis) — [Issue #7](https://github.com/Imbad0202/academic-research-skills/issues/7), [PR #8](https://github.com/Imbad0202/academic-research-skills/pull/8). Source: [AIS Senior Scholars' List of Premier Journals](https://aisnet.org/page/SeniorScholarListofPremierJournals)
 
 ## [2.9.1] - 2026-04-03
@@ -154,9 +154,9 @@ Integrates insights from Lu et al. (2026, *Nature* 651:914-919) — the first en
   - Adaptive intensity (tracks commitment accuracy, adjusts challenge frequency)
   - Self-calibration signal (S5) for convergence detection
   - SCR Switch — users can disable/re-enable predictions mid-dialogue
-- `deep-research/agents/socratic_mentor_agent.md` — SCR Protocol section with commitment gates, divergence reveal, and adaptive intensity
-- `deep-research/references/socratic_questioning_framework.md` — SCR Overlay Protocol mapping SCR phases to Socratic functions
-- `academic-paper/agents/socratic_mentor_agent.md` — Chapter-level SCR Protocol with per-chapter commitment questions and cross-chapter pattern tracking
+- `` — SCR Protocol section with commitment gates, divergence reveal, and adaptive intensity
+- `` — SCR Overlay Protocol mapping SCR phases to Socratic functions
+- `` — Chapter-level SCR Protocol with per-chapter commitment questions and cross-chapter pattern tracking
 
 ## [2.7.3] - 2026-03-10
 

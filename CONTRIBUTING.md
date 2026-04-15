@@ -1,4 +1,4 @@
-# Contributing to Academic Research Skills
+﻿# Contributing to Academic Research Skills
 
 Thank you for your interest in contributing. This document explains what kinds of contributions we accept and how to submit them.
 
@@ -39,7 +39,7 @@ Open an issue first before submitting a PR for these:
 - **Agent definition changes** — modifications to any file in `*/agents/*.md`
 - **IRON RULE modifications** — any change to rules marked with the IRON RULE marker
 - **Ethics and integrity rules** — changes to the failure mode checklist, integrity protocols, or ethics review
-- **Handoff schema changes** — modifications to `shared/handoff_schemas.md`
+- **Handoff schema changes** — modifications to ``
 - **New skills or modes** — additions to the pipeline
 
 ---
@@ -85,4 +85,4 @@ By contributing, you agree that your contributions will be licensed under [CC BY
 
 ## When adding a new skill
 
-Read [`shared/ground_truth_isolation_pattern.md`](shared/ground_truth_isolation_pattern.md) before writing the SKILL.md. It explains the three-layer model behind the `data_access_level` and `task_type` frontmatter fields and lists the do/don't rules for handling evaluation rubrics, gold labels, and answer keys.
+Read [`.agents/shared/ground_truth_isolation_pattern.md`](.agents/shared/ground_truth_isolation_pattern.md) before writing the `SKILL.md`. It explains the three-layer model behind the `data_access_level` and `task_type` frontmatter fields and lists the do/don't rules for handling evaluation rubrics, gold labels, and answer keys.

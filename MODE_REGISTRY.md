@@ -2,7 +2,7 @@
 
 Single source of truth for all modes across the ARS suite. **24 modes** across 4 skills.
 
-When adding or modifying modes, update this file first — SKILL.md files and CLAUDE.md should reference this registry.
+When adding or modifying modes, update this file first — `AGENTS.md` and the skill-local `SKILL.md` files should reference this registry.
 
 Last updated: v3.3.5 (2026-04-15)
 

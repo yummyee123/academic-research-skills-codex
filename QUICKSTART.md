@@ -1,74 +1,44 @@
 # Quick Start
 
-Get from zero to your first AI-assisted research in 3 steps.
+Get from zero to your first Codex-assisted research workflow in 3 steps.
 
-## Step 1: Install
+## Step 1: Open The Repo In Codex
 
-```bash
-# Install Claude Code
-curl -fsSL https://claude.ai/install.sh | bash
+Open Codex at the repository root so it can load:
 
-# Clone this repo into your project
-cd /path/to/your/project
-mkdir -p .claude/skills
-git clone https://github.com/Imbad0202/academic-research-skills.git .claude/skills/academic-research-skills
+- `AGENTS.md`
+- `.agents/skills/*/SKILL.md`
+
+## Step 2: Start With A Natural Prompt
+
+Examples:
+
+```text
+Guide my research on the impact of AI on higher education quality assurance
 ```
 
-## Step 2: Launch
-
-```bash
-claude
+```text
+Help me plan a paper on declining birth rates and private universities
 ```
 
-## Step 3: Start researching
-
-Tell Claude what you want to do. It will automatically pick the right skill and mode.
-
-### Example: Guided research (Socratic mode)
-
-```
-You: "I have a vague idea about AI's impact on higher education quality assurance,
-      but I'm not sure how to frame the research question. Can you guide me?"
+```text
+Review this manuscript and give me a revision roadmap
 ```
 
-Claude will enter Socratic mode — asking questions to help you clarify your thinking, not giving you answers directly. After 5-15 rounds of dialogue, you'll have a focused research question and methodology direction.
+## Step 3: Let Codex Route To The Right Skill
 
-### Example: Write a paper
-
-```
-You: "Help me write a paper about the impact of declining birth rates
-      on private universities in Taiwan"
-```
-
-### Example: Review an existing paper
-
-```
-You: "Review this paper" (then paste or attach the paper)
-```
-
-### Example: Full pipeline (research → write → review → revise → publish)
-
-```
-You: "I want to produce a complete research paper about how agentic AI
-      is reshaping student learning outcome measurement"
-```
-
-This triggers the full 10-stage pipeline. Budget ~$4-6 in API costs and 2-4 hours of collaborative work.
-
-## Which mode should I use?
+Use these rough defaults:
 
 | I want to... | Use this |
-|-------------|----------|
-| Explore a vague idea | `deep-research` socratic mode — just describe your interest |
-| Get a quick literature summary | `deep-research` quick mode |
-| Do a systematic review (PRISMA) | `deep-research` systematic-review mode |
-| Write a paper from scratch | `academic-paper` full mode |
-| Plan a paper chapter by chapter | `academic-paper` plan mode |
-| Get my paper reviewed | `academic-paper-reviewer` full mode |
-| Do everything end-to-end | `academic-pipeline` — say "I want a complete research paper" |
+|---|---|
+| explore a topic or do literature work | `deep-research` |
+| write, plan, revise, or format a paper | `academic-paper` |
+| get structured peer review | `academic-paper-reviewer` |
+| run the full workflow end to end | `academic-pipeline` |
 
-## What's next?
+## What To Read Next
 
-- [Full README](README.md) — all features, modes, installation options, and changelog
-- [中文版](README.zh-TW.md) — Traditional Chinese version
-- [Pipeline showcase](examples/showcase/) — real artifacts from a complete pipeline run
+- [README.md](README.md)
+- [README.zh-TW.md](README.zh-TW.md)
+- [MODE_REGISTRY.md](MODE_REGISTRY.md)
+- [examples/showcase/](examples/showcase/)

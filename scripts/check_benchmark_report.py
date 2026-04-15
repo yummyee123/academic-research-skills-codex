@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Validate an ARS benchmark report against benchmark_report.schema.json.
 
 Usage: python scripts/check_benchmark_report.py path/to/report.json
@@ -15,7 +15,7 @@ from pathlib import Path
 
 import jsonschema
 
-SCHEMA_PATH = Path(__file__).resolve().parent.parent / "shared" / "benchmark_report.schema.json"
+SCHEMA_PATH = Path(__file__).resolve().parent.parent / ".agents" / "shared" / "benchmark_report.schema.json"
 
 
 def load_schema() -> dict:
@@ -63,7 +63,7 @@ def main() -> int:
             print(f"ERROR: {e}")
         print(
             f"\n{len(errors)} schema violation(s). "
-            f"See shared/benchmark_report_pattern.md for field rationale.",
+            "See .agents/shared/benchmark_report_pattern.md for field rationale.",
             file=sys.stderr,
         )
         return 1

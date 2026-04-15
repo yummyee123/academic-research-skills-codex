@@ -24,6 +24,11 @@ jobs:
       - name: Run spec consistency check
         run: python3 scripts/check_spec_consistency.py
 
+      - name: Check skill frontmatter
+        env:
+          PYTHONPATH: scripts
+        run: python3 scripts/check_skill_frontmatter.py
+
       - name: Check data_access_level declarations
         env:
           PYTHONPATH: scripts

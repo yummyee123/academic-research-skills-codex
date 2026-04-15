@@ -1,9 +1,4 @@
-"""Shared helpers for SKILL.md frontmatter linting.
-
-Used by check_data_access_level.py and check_task_type.py to validate
-that every top-level SKILL.md declares a required metadata field with
-a value drawn from a closed vocabulary.
-"""
+"""Shared helpers for SKILL.md frontmatter linting."""
 from __future__ import annotations
 
 import argparse
@@ -13,26 +8,27 @@ from pathlib import Path
 
 import yaml
 
-SKIP_DIRS = frozenset(
-    {"shared", "scripts", "docs", ".git", ".github", "examples", ".local-plans", ".claude"}
-)
+SKILLS_SUBDIR = Path(".agents/skills")
 
 
 class FrontmatterError(Exception):
-    """Raised when SKILL.md frontmatter cannot be parsed.
+    """Raised when SKILL.md frontmatter cannot be parsed."""
 
-    Distinct from a missing fence (returns None) and an empty fence
-    (returns {}). Callers should catch this and surface the path +
-    parser detail on stdout, not stderr — CI logs commonly capture
-    only stdout.
-    """
+
+def skill_root(root: Path) -> Path:
+    """Prefer the Codex layout, but support flat temp fixtures in tests."""
+    codex_root = root / SKILLS_SUBDIR
+    if codex_root.is_dir():
+        return codex_root
+    return root
 
 
 def iter_skill_files(root: Path) -> list[Path]:
-    """Top-level SKILL.md files only. Skips SKIP_DIRS."""
+    """Return discoverable skill files from the active skill root."""
     results: list[Path] = []
-    for child in sorted(root.iterdir()):
-        if not child.is_dir() or child.name in SKIP_DIRS:
+    active_root = skill_root(root)
+    for child in sorted(active_root.iterdir()):
+        if not child.is_dir():
             continue
         skill_md = child / "SKILL.md"
         if skill_md.is_file():
@@ -41,22 +37,15 @@ def iter_skill_files(root: Path) -> list[Path]:
 
 
 def parse_frontmatter(path: Path) -> dict | None:
-    """Parse the YAML frontmatter of a SKILL.md.
-
-    Three outcomes:
-      - dict (possibly empty) — fence present and parseable
-      - None                  — no opening '---' fence
-      - raises FrontmatterError — fence present but YAML invalid
-    """
+    """Parse YAML frontmatter from a SKILL.md file."""
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---"):
         return None
     match = re.match(r"\A---\r?\n(?P<fm>.*?)(?:\r?\n)---(?:\r?\n|$)", text, re.DOTALL)
     if not match:
         raise FrontmatterError(f"{path}: missing closing YAML frontmatter fence")
-    fm = match.group("fm")
     try:
-        data = yaml.safe_load(fm) or {}
+        data = yaml.safe_load(match.group("fm")) or {}
     except yaml.YAMLError as exc:
         raise FrontmatterError(f"{path}: malformed YAML frontmatter: {exc}") from exc
     if not isinstance(data, dict):
@@ -71,11 +60,11 @@ def check_metadata_field(
     field: str,
     legal_values: set[str] | frozenset[str],
 ) -> list[str]:
-    """Return a list of human-readable violation messages, empty if all pass."""
+    """Return a list of validation failures for a metadata field."""
     violations: list[str] = []
     skills = iter_skill_files(root)
     if not skills:
-        violations.append(f"no SKILL.md files found under {root}")
+        violations.append(f"no SKILL.md files found under {skill_root(root)}")
         return violations
     for path in skills:
         try:
@@ -100,7 +89,7 @@ def check_metadata_field(
 
 
 def run_lint(field: str, legal_values: set[str] | frozenset[str], ok_message: str) -> int:
-    """argparse + check + print + exit-code wrapper used by both check scripts."""
+    """argparse + check + print + exit-code wrapper used by metadata lint scripts."""
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--path",
@@ -111,8 +100,8 @@ def run_lint(field: str, legal_values: set[str] | frozenset[str], ok_message: st
 
     violations = check_metadata_field(args.path, field, legal_values)
     if violations:
-        for v in violations:
-            print(f"ERROR: {v}")
+        for violation in violations:
+            print(f"ERROR: {violation}")
         print(f"\n{len(violations)} violation(s) found.", file=sys.stderr)
         return 1
     print(ok_message)

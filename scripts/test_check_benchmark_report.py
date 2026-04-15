@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from scripts._test_helpers import run_script
 
 SCRIPT = Path(__file__).resolve().parent / "check_benchmark_report.py"
-SCHEMA = Path(__file__).resolve().parent.parent / "shared" / "benchmark_report.schema.json"
+SCHEMA = Path(__file__).resolve().parent.parent / ".agents" / "shared" / "benchmark_report.schema.json"
 
 
 def _valid_report() -> dict:
